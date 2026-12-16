@@ -1,3 +1,4 @@
+import { FooterBackground } from "@/components/footer-background";
 import { Grain } from "@/components/grain";
 import { site } from "@/lib/site";
 
@@ -5,10 +6,11 @@ import { site } from "@/lib/site";
 export function ContactFooter() {
   return (
     <footer id="contacto" className="relative isolate overflow-hidden bg-cobalt text-white">
-      <Grain id="grain-footer" />
-      <div className="wrap relative flex flex-col gap-20 pt-28 pb-10">
-        <div className="grid items-end gap-12 lg:grid-cols-[1fr_1.7fr]">
-          <h2 className="font-display text-[clamp(56px,9vw,140px)] leading-[0.9] font-extrabold tracking-[-0.05em]">
+      <FooterBackground />
+      <Grain id="grain-footer" opacity={0.3} />
+      <div className="wrap relative flex flex-col gap-10 pt-16 pb-7 sm:gap-12 sm:pt-20">
+        <div className="grid items-end gap-8 lg:grid-cols-[1fr_1.7fr] lg:gap-12">
+          <h2 className="font-display text-[clamp(44px,6.5vw,96px)] leading-[0.9] font-extrabold tracking-[-0.05em]">
             Hablemos.
           </h2>
           <div className="grid gap-6 sm:grid-cols-2">
@@ -31,7 +33,7 @@ function ContactLink({ label, value, href }: { label: string; value: string; hre
   return (
     <a href={href} className="border-t border-white/35 pt-3.5 transition-opacity hover:opacity-75">
       <span className="block text-xs text-white/80">{label}</span>
-      <span className="mt-1.5 block text-[22px] font-semibold">{value}</span>
+      <span className="mt-1 block text-lg font-semibold sm:text-xl">{value}</span>
     </a>
   );
 }

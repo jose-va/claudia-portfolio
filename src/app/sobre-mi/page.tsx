@@ -105,7 +105,7 @@ export default async function AboutPage() {
           <Timeline items={experience} />
         </section>
 
-        <section className="bg-mist py-[clamp(64px,7vw,90px)]">
+        <section className="bg-white/45 py-[clamp(64px,7vw,90px)]">
           <div className="wrap">
             <SectionTitle>Formación</SectionTitle>
             <Timeline items={education} borderClass="border-[#d3d7e8]" />
@@ -117,7 +117,7 @@ export default async function AboutPage() {
             <SectionTitle>Habilidades</SectionTitle>
             <ul className="grid grid-cols-2 gap-2 text-center text-sm font-semibold lg:grid-cols-4">
               {skills.map((skill) => (
-                <li key={skill} className="rounded-[14px] bg-mist px-3 py-7">
+                <li key={skill} className="rounded-[14px] bg-white/60 px-3 py-7">
                   {skill}
                 </li>
               ))}

@@ -61,7 +61,7 @@ export default async function HomePage() {
         </section>
 
         {/* Archivo: todas las fotos con la etiqueta del portfolio */}
-        <section className="bg-mist py-[clamp(72px,8vw,110px)]">
+        <section className="bg-white/45 py-[clamp(72px,8vw,110px)]">
           <div className="wrap flex flex-col gap-10">
             <div className="grid items-end gap-6 lg:grid-cols-[1fr_1.7fr] lg:gap-12">
               <div className="flex flex-col gap-3.5">
@@ -115,7 +115,7 @@ export default async function HomePage() {
               </p>
               <ul className="grid grid-cols-2 gap-2 text-center text-[13px] font-semibold md:grid-cols-3">
                 {skills.map((skill) => (
-                  <li key={skill} className="rounded-[14px] bg-mist px-3 py-6">
+                  <li key={skill} className="rounded-[14px] bg-white/60 px-3 py-6">
                     {skill}
                   </li>
                 ))}
