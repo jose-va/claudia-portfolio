@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Paleta del diseño: azul cobalto con grano, blanco y gris azulado */
+:root {
+  --radius: 0.875rem;
+
+  --cobalt: #0b2fa8;
+  --ink: #0e1033;
+  --night: #040a28;
+  --mist: #f3f4fb;
+  --cyan: #18b4e8;
+  --body: #3f4463;
+
+  --background: #ffffff;
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--cobalt);
+  --primary-foreground: #ffffff;
+  --secondary: var(--mist);
+  --secondary-foreground: var(--ink);
+  --muted: var(--mist);
+  --muted-foreground: #565b78;
+  --accent: var(--mist);
+  --accent-foreground: var(--ink);
+  --destructive: #d92d20;
+  --border: #dcdfec;
+  --input: #c9cde0;
+  --ring: var(--cobalt);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-cobalt: var(--cobalt);
+  --color-ink: var(--ink);
+  --color-night: var(--night);
+  --color-mist: var(--mist);
+  --color-cyan: var(--cyan);
+  --color-body: var(--body);
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* Contenedor de página: máx. 1320 px con márgenes fluidos */
+@utility wrap {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 56px);
+  box-sizing: border-box;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Fondos de reserva cuando aún no hay foto en Cloudinary */
+@layer components {
+  .hero-glow {
+    background: radial-gradient(ellipse 38% 46% at 63% 50%, #f2faff 0%, #9ad6ff 10%, #2f6be6 30%, rgb(11 47 168 / 0.4) 58%, rgb(4 16 70 / 0.9) 100%);
+  }
+  .g1 { background: radial-gradient(circle at 30% 70%, #7fe3ff 0, #1fa8e8 18%, #0b3bb0 46%, #04113f 100%); }
+  .g2 { background: radial-gradient(ellipse at 50% 38%, #cfefff 0, #3c8df0 28%, #0a2a9e 62%, #020a2c 100%); }
+  .g3 { background: linear-gradient(160deg, #0b1f6e 0%, #2c7bea 45%, #9fe0ff 58%, #0a2a9e 100%); }
+  .g4 { background: radial-gradient(circle at 70% 30%, #ffffff 0, #8ed2ff 9%, #1b5fd6 34%, #071b5e 80%); }
+  .g5 { background: linear-gradient(180deg, #041241 0%, #0e3cc0 52%, #49b8f2 100%); }
+  .g6 { background: radial-gradient(ellipse at 38% 62%, #2f6fe8 0, #0a2a9e 30%, #05164f 64%, #01061a 100%); }
+}
