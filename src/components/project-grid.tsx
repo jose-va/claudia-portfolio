@@ -21,7 +21,7 @@ export function ProjectGrid({ projects, title }: { projects: ProjectCard[]; titl
   return (
     <div>
       <div className="mb-7 flex items-baseline justify-between gap-4">
-        <h2 className="font-display text-[30px] font-semibold tracking-[-0.025em]">{title}</h2>
+        <h2 className="font-display text-[30px] leading-tight font-semibold tracking-[-0.025em]">{title}</h2>
         <ToggleGroup
           type="single"
           variant="text"
