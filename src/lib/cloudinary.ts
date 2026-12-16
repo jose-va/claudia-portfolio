@@ -13,6 +13,8 @@ export const cloudinaryConfig = {
   projectPrefix: process.env.CLOUDINARY_PROJECT_TAG_PREFIX || "proyecto-",
   heroTag: process.env.CLOUDINARY_HERO_TAG || "portada",
   portraitTag: process.env.CLOUDINARY_PORTRAIT_TAG || "retrato",
+  backgroundTag: process.env.CLOUDINARY_BACKGROUND_TAG || "fondo",
+  footerTag: process.env.CLOUDINARY_FOOTER_TAG || "footer",
   revalidate: Number(process.env.CLOUDINARY_REVALIDATE_SECONDS) || 300,
 };
 

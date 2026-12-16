@@ -38,6 +38,12 @@ Todo funciona con **etiquetas (tags)**. Una misma foto puede llevar varias:
 | `cover` | Portada de su proyecto (si no hay, se usa la primera foto) |
 | `portada` | Foto de fondo de la portada de la home (se tiñe de azul) |
 | `retrato` | Retrato de "Sobre mí" |
+| `fondo` | Fondo general fijo de todas las páginas (con velo blanco) |
+| `footer` | Fondo de los pies de página (desenfocado y oscurecido) |
+
+Si no hay ninguna foto con `portada`, `fondo` o `footer`, se usan las imágenes de `src/assets/`
+(`portada.jpg`, `fondo.jpg`, `footer.jpg`). Con varias fotos con la misma etiqueta se usa la más reciente
+(o la de menor `order`).
 
 Metadatos opcionales de cada foto (Cloudinary → la foto → **Contextual metadata**):
 
