@@ -8,11 +8,14 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   instagram: { handle: "@claudialinghao", url: "https://instagram.com/claudialinghao" },
   phone: { display: "+34 678 11 91 52", href: "tel:+34678119152" },
+  whatsapp: {
+    href: `https://wa.me/34678119152?text=${encodeURIComponent("Hola Claudia, he visto tu portfolio y me gustaría hablar contigo sobre un proyecto.")}`,
+  },
   cv: "/cv-claudia-linghao.pdf",
 };
 
 export const nav = [
   { href: "/proyectos", label: "Proyectos" },
   { href: "/sobre-mi", label: "Sobre mí" },
-  { href: "#contacto", label: "Contacto" },
+  { href: "/contacto", label: "Contacto" },
 ];

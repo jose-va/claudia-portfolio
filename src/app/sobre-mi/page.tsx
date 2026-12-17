@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -93,7 +94,7 @@ export default async function AboutPage() {
                   </a>
                 </Button>
                 <Button asChild size="pill" variant="outline" className="shadow-none">
-                  <a href="#contacto">Contactar</a>
+                  <Link href="/contacto">Contactar</Link>
                 </Button>
               </div>
             </div>

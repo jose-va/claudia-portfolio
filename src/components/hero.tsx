@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Instagram } from "lucide-react";
 
 import { Grain } from "@/components/grain";
 import { Logo } from "@/components/logo";
@@ -50,16 +51,8 @@ export function Hero({ photo }: { photo: Photo | null }) {
               {site.location}
             </p>
           </div>
-          <NavLinks className="flex-col items-end gap-1 md:flex-row md:items-start md:gap-7" />
-          <p className="hidden md:block">
-            <a href={site.instagram.url} className="hover:opacity-70">
-              {site.instagram.handle}
-            </a>
-            <br />
-            <a href={site.phone.href} className="hover:opacity-70">
-              {site.phone.display}
-            </a>
-          </p>
+          <NavLinks className="flex-col items-end gap-1 text-base md:flex-row md:items-start md:gap-7" />
+         
           <p className="hidden text-right md:block">
             Analógico &amp; digital
             <br />
@@ -69,7 +62,6 @@ export function Hero({ photo }: { photo: Photo | null }) {
 
         <div className="flex flex-col gap-4">
           <div className="flex max-w-[820px] flex-wrap items-end justify-between gap-6 text-[13px] font-medium">
-            <span>Portfolio © {new Date().getFullYear()}</span>
             <span className="max-w-[260px]">Fotografía, vídeo y narrativa audiovisual.</span>
           </div>
           <div className="flex flex-wrap items-end justify-between gap-6">
@@ -79,7 +71,8 @@ export function Hero({ photo }: { photo: Photo | null }) {
               Linghao
             </h1>
             <div className="flex gap-6 pb-3 text-[13px] font-medium">
-              <a href={site.instagram.url} className="hover:opacity-70">
+              <a href={site.instagram.url} className="flex items-center gap-1.5 hover:opacity-70">
+                <Instagram aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.75} />
                 Instagram
               </a>
               <a href="#proyectos" className="hover:opacity-70">
