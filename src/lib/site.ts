@@ -1,3 +1,15 @@
+/**
+ * URL pública del sitio, sin barra final.
+ * Orden: NEXT_PUBLIC_SITE_URL → dominio de producción de Vercel → dominio definitivo.
+ */
+function siteUrl() {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL;
+  if (explicit) return explicit.replace(/\/+$/, "");
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  if (vercel) return `https://${vercel}`;
+  return "https://claudialinghao.es";
+}
+
 export const site = {
   name: "Claudia Linghao",
   fullName: "Claudia Linghao Martínez González",
@@ -5,7 +17,7 @@ export const site = {
   location: "Jaén, España",
   description:
     "Portfolio de Claudia Linghao, fotógrafa y videógrafa graduada en Comunicación Audiovisual: fotografía analógica y digital, retrato y narrativa audiovisual.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: siteUrl(),
   instagram: { handle: "@claudialinghao", url: "https://instagram.com/claudialinghao" },
   phone: { display: "+34 678 11 91 52", href: "tel:+34678119152" },
   whatsapp: {

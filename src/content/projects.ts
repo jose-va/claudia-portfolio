@@ -16,13 +16,33 @@ export type ProjectMeta = {
   title: string;
   format?: string;
   description?: string;
+  seoTitle?: string;
+  seoDescription?: string;
   /** Posición en la lista (1, 2, 3…). Los proyectos sin orden van al final. */
   order?: number;
 };
 
 export const projectMeta: Record<string, ProjectMeta> = {
-  analogico: { title: "Analógico", format: "Película 35 mm", order: 1 },
+  analogico: {
+    title: "Analógico",
+    format: "Película 35 mm",
+    description:
+      "Serie de fotografía analógica en película de 35 mm realizada por Claudia Linghao en Jaén desde 2016. Disparada con cámaras analógicas automáticas y manuales. El disparo en película limita cada toma a 36 fotogramas y conserva el grano, el rango dinámico y el color propios del soporte químico.",
+    seoTitle: "Fotografía analógica en 35 mm",
+    seoDescription:
+      "Serie de fotografía analógica en película de 35 mm de Claudia Linghao, fotógrafa y videógrafa en Jaén. Fotos con cámaras analógicas automáticas y manuales.",
+    order: 1,
+  },
   retratos: { title: "Retratos", format: "Digital", order: 2 },
-  collages: { title: "Collages y montajes", format: "Técnica mixta", order: 3 },
+  collages: {
+    title: "Collages y montajes",
+    format: "Técnica mixta",
+    description:
+      "Collages y montajes fotográficos en técnica mixta creados por Claudia Linghao a partir de sus propias fotografías. Cada pieza combina fotografías propias mediante montaje y superposición en técnica mixta.",
+    seoTitle: "Collage fotográfico artístico",
+    seoDescription:
+      "Collages y montajes fotográficos de Claudia Linghao en técnica mixta: piezas artísticas que combinan fotografías propias. Fotógrafa y videógrafa en Jaén.",
+    order: 3,
+  },
   series: { title: "Series", format: "Proyectos temáticos", order: 4 },
 };

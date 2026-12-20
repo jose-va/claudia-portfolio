@@ -20,6 +20,8 @@ export type Project = {
   title: string;
   format?: string;
   description?: string;
+  seoTitle?: string;
+  seoDescription?: string;
   order: number;
   photos: Photo[];
   cover: Photo | null;

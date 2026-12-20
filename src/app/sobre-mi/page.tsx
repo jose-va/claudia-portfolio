@@ -6,15 +6,35 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
 import { cloudinaryConfig, getFirstPhotoByTag } from "@/lib/cloudinary";
+import { breadcrumbSchema, jsonLd, pageMetadata, personId, websiteId } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Sobre mí",
+export const metadata: Metadata = pageMetadata({
+  title: "CV de fotógrafa y videógrafa",
   description:
-    "Claudia Linghao Martínez González, graduada en Comunicación Audiovisual por la Universidad de Málaga. Fotógrafa y videógrafa desde 2016.",
+    "Fotógrafa y videógrafa desde 2016 y operadora de cámara en Comutopía RTV (2023). Grado en Comunicación Audiovisual por la UMA. Descarga mi CV en PDF.",
+  path: "/sobre-mi",
+});
+
+const profileSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      url: `${site.url}/sobre-mi`,
+      name: `Sobre mí — ${site.name}`,
+      inLanguage: "es",
+      isPartOf: { "@id": websiteId },
+      mainEntity: { "@id": personId },
+    },
+    breadcrumbSchema([
+      { name: "Inicio", path: "/" },
+      { name: "Sobre mí", path: "/sobre-mi" },
+    ]),
+  ],
 };
 
 const experience = [
@@ -60,6 +80,7 @@ export default async function AboutPage() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(profileSchema)} />
       <SiteHeader active="/sobre-mi" />
 
       <main>
@@ -83,9 +104,9 @@ export default async function AboutPage() {
                 {site.fullName}
               </h1>
               <p className="max-w-[640px] text-lg leading-[1.65] text-body">
-                Graduada en Comunicación Audiovisual por la Universidad de Málaga. Fotógrafa y videógrafa desde 2016,
-                con experiencia como operadora de cámara en televisión universitaria y como actriz en cortos, tráilers
-                y reportajes.
+                Claudia Linghao Martínez González es fotógrafa, videógrafa y operadora de cámara en Jaén, graduada en
+                Comunicación Audiovisual por la Universidad de Málaga (2025). Desde 2016 combina fotografía analógica en
+                35 mm, fotografía digital, grabación y edición de vídeo, y montaje de collages.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Button asChild size="pill">

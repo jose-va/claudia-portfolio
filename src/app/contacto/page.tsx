@@ -7,12 +7,32 @@ import { Grain } from "@/components/grain";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
+import { breadcrumbSchema, jsonLd, pageMetadata, personId, websiteId } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contacto",
+export const metadata: Metadata = pageMetadata({
+  title: "Contacto: fotógrafa y videógrafa en Jaén",
   description:
-    "Contacta con Claudia Linghao, fotógrafa y videógrafa, por WhatsApp, teléfono o Instagram para retratos, fotografía analógica y digital, vídeo y edición.",
+    "Contacta con Claudia Linghao, fotógrafa y videógrafa en Jaén, por WhatsApp, teléfono o Instagram. Retrato, fotografía analógica y digital, vídeo y edición.",
+  path: "/contacto",
+});
+
+const contactSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      url: `${site.url}/contacto`,
+      name: `Contacto: fotógrafa y videógrafa en Jaén — ${site.name}`,
+      inLanguage: "es",
+      isPartOf: { "@id": websiteId },
+      mainEntity: { "@id": personId },
+    },
+    breadcrumbSchema([
+      { name: "Inicio", path: "/" },
+      { name: "Contacto", path: "/contacto" },
+    ]),
+  ],
 };
 
 const newTab = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -20,6 +40,7 @@ const newTab = { target: "_blank", rel: "noopener noreferrer" } as const;
 export default function ContactPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(contactSchema)} />
       <SiteHeader active="/contacto" />
 
       <main className="wrap flex flex-col gap-4 pt-[clamp(32px,5vw,72px)] pb-[clamp(72px,8vw,110px)]">
@@ -35,7 +56,8 @@ export default function ContactPage() {
             Hablemos de tu próximo proyecto.
           </h1>
           <p className="mx-auto mt-6 max-w-[560px] text-lg leading-[1.65] text-white/85">
-            Retrato, fotografía analógica y digital, vídeo y edición. Escríbeme por donde te resulte más cómodo.
+            Fotógrafa y videógrafa en Jaén. Disponible para encargos de retrato, fotografía analógica y digital, vídeo y
+            edición. Escríbeme por WhatsApp, llámame al +34 678 11 91 52 o contáctame por Instagram.
           </p>
 
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">

@@ -6,12 +6,34 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Badge } from "@/components/ui/badge";
 import { cloudinaryConfig, getPhotosByTag, isCloudinaryConfigured } from "@/lib/cloudinary";
+import { breadcrumbSchema, jsonLd, pageMetadata, personId, websiteId } from "@/lib/seo";
+import { site } from "@/lib/site";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Archivo",
-  description: "Archivo fotográfico completo de Claudia Linghao.",
+  description:
+    "Archivo fotográfico completo de Claudia Linghao: fotografías analógicas y digitales, retratos y series en un solo lugar.",
+  path: "/archivo",
+});
+
+const archiveSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      url: `${site.url}/archivo`,
+      name: `Archivo — ${site.name}`,
+      inLanguage: "es",
+      isPartOf: { "@id": websiteId },
+      about: { "@id": personId },
+    },
+    breadcrumbSchema([
+      { name: "Inicio", path: "/" },
+      { name: "Archivo", path: "/archivo" },
+    ]),
+  ],
 };
 
 export default async function ArchivePage() {
@@ -19,6 +41,7 @@ export default async function ArchivePage() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(archiveSchema)} />
       <SiteHeader />
       <main className="wrap flex flex-col gap-14 pt-[72px] pb-[clamp(72px,8vw,110px)]">
         <div className="grid items-end gap-6 lg:grid-cols-[1fr_1.7fr] lg:gap-12">

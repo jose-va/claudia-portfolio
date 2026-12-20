@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowRight } from "lucide-react";
 
 import { EmptyGallery } from "@/components/empty-gallery";
 import { MasonryGallery } from "@/components/masonry-gallery";
@@ -8,6 +9,9 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { isCloudinaryConfigured } from "@/lib/cloudinary";
 import { getProject, getProjects } from "@/lib/projects";
+import { breadcrumbSchema, jsonLd, pageMetadata, personId, websiteId } from "@/lib/seo";
+import { site } from "@/lib/site";
+import type { Project } from "@/lib/types";
 
 export const revalidate = 300;
 // Un proyecto nuevo en Cloudinary se genera la primera vez que alguien lo visita
@@ -24,12 +28,53 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = await getProject(slug);
   if (!project) return {};
-  return {
-    title: project.title,
-    description: project.description ?? `${project.title}: proyecto fotográfico de Claudia Linghao.`,
-    openGraph: project.cover
-      ? { images: [{ url: project.cover.url, width: project.cover.width, height: project.cover.height }] }
+  const { cover } = project;
+  return pageMetadata({
+    title: project.seoTitle ?? project.title,
+    description: project.seoDescription ?? describe(project),
+    path: `/proyectos/${project.slug}`,
+    // Sin portada no se pasa `images`, para que se use la imagen por defecto del sitio.
+    images: cover
+      ? [{ url: cover.url, width: cover.width, height: cover.height, alt: cover.alt || project.title }]
       : undefined,
+  });
+}
+
+function describe(project: Project) {
+  if (project.description) return project.description;
+  const format = project.format ? ` (${project.format.toLowerCase()})` : "";
+  return `${project.title}${format}: proyecto fotográfico de ${site.name}, fotógrafa y videógrafa.`;
+}
+
+function projectSchema(project: Project) {
+  const path = `/proyectos/${project.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ImageGallery",
+        url: `${site.url}${path}`,
+        name: project.title,
+        description: describe(project),
+        inLanguage: "es",
+        isPartOf: { "@id": websiteId },
+        author: { "@id": personId },
+        ...(project.cover && { primaryImageOfPage: project.cover.url }),
+        image: project.photos.slice(0, 30).map((photo) => ({
+          "@type": "ImageObject",
+          contentUrl: photo.url,
+          width: photo.width,
+          height: photo.height,
+          ...(photo.alt && { caption: photo.alt }),
+          creator: { "@id": personId },
+        })),
+      },
+      breadcrumbSchema([
+        { name: "Inicio", path: "/" },
+        { name: "Proyectos", path: "/proyectos" },
+        { name: project.title, path },
+      ]),
+    ],
   };
 }
 
@@ -45,6 +90,7 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(projectSchema(project))} />
       <SiteHeader active="/proyectos" />
 
       <main>
@@ -84,23 +130,28 @@ export default async function ProjectPage({ params }: Props) {
 
         {next && (
           <section className="border-t">
-            <Link
-              href={`/proyectos/${next.slug}`}
-              className="wrap group flex items-center justify-between gap-6 py-14"
-            >
-              <span className="flex flex-col gap-1.5">
+            <div className="wrap flex items-center justify-between gap-6 py-14">
+              <div className="flex flex-col items-start gap-1.5">
                 <span className="text-[13px] font-semibold text-muted-foreground">Siguiente proyecto</span>
-                <span className="font-display text-[clamp(34px,5vw,72px)] font-bold tracking-[-0.045em] text-cobalt">
+                <Link
+                  href={`/proyectos/${next.slug}`}
+                  className="font-display text-[clamp(34px,5vw,72px)] font-bold tracking-[-0.045em] text-cobalt rounded-sm outline-none transition-[filter] duration-300 hover:brightness-[1.35] focus-visible:brightness-[1.35] focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none"
+                >
                   {next.title}
-                </span>
-              </span>
-              <span
-                aria-hidden="true"
-                className="flex size-16 flex-none items-center justify-center rounded-full bg-cobalt text-2xl text-white transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+                </Link>
+              </div>
+              <Link
+                href={`/proyectos/${next.slug}`}
+                aria-label={`Siguiente proyecto: ${next.title}`}
+                className="group flex size-16 flex-none items-center justify-center rounded-full bg-cobalt text-white outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
-                →
-              </span>
-            </Link>
+                <ArrowRight
+                  aria-hidden="true"
+                  className="size-7 transition-transform duration-300 ease-out group-hover:translate-x-1.5 group-focus-visible:translate-x-1.5 motion-reduce:transition-none"
+                  strokeWidth={2.25}
+                />
+              </Link>
+            </div>
           </section>
         )}
       </main>

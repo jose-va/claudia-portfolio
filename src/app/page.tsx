@@ -10,6 +10,15 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cloudinaryConfig, getFirstPhotoByTag, getPhotosByTag, isCloudinaryConfigured } from "@/lib/cloudinary";
 import { getProjects, toProjectCards } from "@/lib/projects";
+import { pageMetadata } from "@/lib/seo";
+import { site } from "@/lib/site";
+
+export const metadata = pageMetadata({
+  absoluteTitle: `${site.name} — Fotógrafa y videógrafa en Jaén`,
+  description:
+    "Fotógrafa y videógrafa en Jaén, graduada en Comunicación Audiovisual por la UMA. Fotografía analógica en 35 mm, retrato digital, vídeo y edición.",
+  path: "/",
+});
 
 // Se regenera en segundo plano como máximo cada 5 minutos (ver CLOUDINARY_REVALIDATE_SECONDS)
 export const revalidate = 300;
@@ -109,9 +118,10 @@ export default async function HomePage() {
                 Mirada analógica, oficio audiovisual.
               </h2>
               <p className="max-w-[620px] text-[17px] leading-[1.65] text-body">
-                Soy graduada en Comunicación Audiovisual por la Universidad de Málaga. Fotografío desde 2016 con
-                cámaras analógicas, automáticas y manuales, y en digital; también grabo, edito vídeo y construyo
-                collages y montajes. Trabajo en proyectos y series fotográficas de temáticas diversas.
+                Claudia Linghao Martínez González es fotógrafa y videógrafa en Jaén, graduada en Comunicación
+                Audiovisual por la Universidad de Málaga (2025). Trabaja en fotografía analógica en película de 35 mm,
+                retrato digital, grabación y edición de vídeo, y collages fotográficos desde 2016. Fue operadora de
+                cámara en Comutopía RTV (Málaga, 2023).
               </p>
               <ul className="grid grid-cols-2 gap-2 text-center text-[13px] font-semibold md:grid-cols-3">
                 {skills.map((skill) => (

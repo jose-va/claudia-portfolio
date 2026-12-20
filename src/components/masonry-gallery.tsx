@@ -37,24 +37,25 @@ export function MasonryGallery({
 
   return (
     <>
-      <div className={cn("columns-1 gap-4 sm:columns-2 lg:columns-3", className)}>
+      <div className={cn("columns-1 gap-3 sm:columns-2 lg:columns-3", className)}>
         {photos.map((photo, i) => (
-          <button
-            key={photo.id}
-            type="button"
-            onClick={() => setIndex(i)}
-            className="group mb-4 block w-full cursor-zoom-in break-inside-avoid overflow-hidden rounded-[14px] bg-mist outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
-          >
-            <span className="sr-only">Ampliar: </span>
-            <Image
-              src={photo.url}
-              alt={altFor(photo, i)}
-              width={photo.width}
-              height={photo.height}
-              sizes={sizes}
-              className="h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
-            />
-          </button>
+          <div key={photo.id} className="break-inside-avoid px-1 pt-1.5 pb-3">
+            <button
+              type="button"
+              onClick={() => setIndex(i)}
+              className="group block w-full cursor-zoom-in overflow-hidden rounded-[14px] bg-mist outline-none transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_16px_30px_-8px_rgb(4_10_40/0.26)] focus-visible:-translate-y-1 focus-visible:shadow-[0_16px_30px_-8px_rgb(4_10_40/0.26)] focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none"
+            >
+              <span className="sr-only">Ampliar: </span>
+              <Image
+                src={photo.url}
+                alt={altFor(photo, i)}
+                width={photo.width}
+                height={photo.height}
+                sizes={sizes}
+                className="h-auto w-full transition-all duration-500 ease-out group-hover:scale-[1.07] group-hover:brightness-[1.07] group-hover:contrast-[1.06] group-focus-visible:scale-[1.07] group-focus-visible:brightness-[1.07] group-focus-visible:contrast-[1.06] motion-reduce:transition-none"
+              />
+            </button>
+          </div>
         ))}
       </div>
 

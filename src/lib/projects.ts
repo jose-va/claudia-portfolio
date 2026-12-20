@@ -24,6 +24,8 @@ const loadProject = cache(async (slug: string): Promise<Project> => {
     title: meta?.title ?? humanize(slug),
     format: meta?.format,
     description: meta?.description,
+    seoTitle: meta?.seoTitle,
+    seoDescription: meta?.seoDescription,
     order: meta?.order ?? Number.MAX_SAFE_INTEGER,
     photos,
     cover,
